@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr" class="page-outils">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outils — Sébastien Detrille</title>
+<meta name="description" content="Outils développés par Sébastien Detrille pour la géotechnique : Diachrone, API PPRN 74, modèle 3D du sous-sol de Genève, Carnet de sondages et Lotimont.">
+<meta name="theme-color" content="#edefea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Outils — Sébastien Detrille">
+<meta property="og:description" content="Diachrone, API PPRN 74, modèle 3D du sous-sol de Genève, Carnet de sondages, Lotimont : des outils construits pour la géotechnique.">
+<meta property="og:image" content="https://sebastiendetrille.github.io/og.png">
+<meta property="og:url" content="https://sebastiendetrille.github.io/projets.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/ibm-plex-serif-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="fond" aria-hidden="true"><div class="fond-plan"></div><div class="fond-outil"></div></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="jauge" aria-hidden="true"><div class="jauge-ticks"></div><div class="jauge-label"><span data-prof>0,0 m</span></div></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sébastien Detrille</a>
+    <nav class="nav" aria-label="Sections du site">
+      <a href="index.html#parcours">Parcours</a>
+      <a href="index.html#ouvrages">Ouvrages</a>
+      <a href="index.html#competences">Compétences</a>
+      <a href="projets.html" aria-current="page">Outils</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="btn" href="cv.pdf">CV en PDF</a>
+    </nav>
+  </div>
+</header>
+<nav class="sous-nav" aria-label="Aller à un outil">
+  <div class="wrap">
+    <a href="#diachrone">Diachrone</a>
+    <a href="#api-pprn">API PPRN 74</a>
+    <a href="#modele-3d-geneve">Modèle 3D du sous-sol, Genève</a>
+    <a href="#carnet-sondages">Carnet de sondages</a>
+    <a href="#lotimont">Lotimont</a>
+    <a href="#simulateur-coulees">Simulateur de coulées</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<section class="hero hero-outils">
+  <div class="wrap hero-grid">
+    <div class="hero-texte">
+      <h1>Outils</h1>
+      <p class="lead">Des outils construits pour mes propres besoins de géotechnicien&nbsp;: moins de temps à chercher des données et à mettre en forme, <strong>plus de temps pour l'analyse</strong>. Tous sont des projets personnels, développés en dehors de mes missions.</p>
+      <p class="lead-note">Je ne suis pas développeur&nbsp;: <strong>je définis le besoin, les règles métier et les tests</strong>, et le code est écrit avec des assistants IA, puis vérifié à l'usage. Ce qui compte ici, c'est ce que les outils font sur un dossier réel.</p>
+      <nav class="sommaire" aria-label="Sommaire des outils">
+        <p class="bande-titre">Les outils</p>
+        <div class="sommaire-grille">
+          <a href="#diachrone"><img src="img/vignette-diachrone.jpg" width="480" height="320" alt="" loading="lazy"><strong>Diachrone</strong><span>Opérationnel</span></a>
+          <a href="#api-pprn"><img src="img/vignette-api-pprn.jpg" width="480" height="320" alt="" loading="lazy"><strong>API PPRN 74</strong><span>En cours</span></a>
+          <a href="#modele-3d-geneve"><img src="img/vignette-geneve.jpg" width="480" height="320" alt="" loading="lazy"><strong>Modèle 3D du sous-sol, Genève</strong><span>Ébauche</span></a>
+          <a href="#carnet-sondages"><img src="img/vignette-carnet.jpg" width="480" height="320" alt="" loading="lazy"><strong>Carnet de sondages</strong><span>En développement</span></a>
+          <a href="#lotimont"><img src="img/vignette-lotimont.jpg" width="480" height="320" alt="" loading="lazy"><strong>Lotimont</strong><span>En cours</span></a>
+          <a href="#simulateur-coulees"><img src="img/vignette-coulees.jpg" width="480" height="320" alt="" loading="lazy"><strong>Simulateur de coulées</strong><span>En développement</span></a>
+        </div>
+      </nav>
+    </div>
+    <figure class="portrait">
+      <video class="fond-video" autoplay muted loop playsinline preload="auto" poster="img/outils-fond.jpg" width="1000" height="1000" aria-label="Les six outils en images : photos aériennes anciennes, carte PPRN calée, sous-sol en 3D, carnet de sondages, esquisse de lotissement, simulation de coulée"><source src="video/outils-fond.mp4" type="video/mp4"></video>
+    </figure>
+    <div class="recit" role="group" aria-label="Les outils présentés en vidéo" data-recit="outils">
+      <div class="recit-pas"></div>
+      <p class="recit-num"><span data-r="num">Outil 1 sur 6</span></p>
+      <p class="recit-titre" data-r="titre">Diachrone</p>
+      <p class="recit-chiffre"><strong data-r="val">78</strong> <span data-r="unite">ans d'images d'une même carrière</span></p>
+      <p class="recit-texte" data-r="texte">Elle s'ouvre, s'arrête, puis disparaît sous les arbres. Depuis le sol, plus rien ne la signale.</p>
+      <p class="recit-pied"><a href="#diachrone" data-r="lien">Voir la fiche</a><button type="button" class="pause-video" hidden>Pause</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="page-title surface">
+  <div class="wrap">
+<!-- schemas:intro -->
+    <figure class="explic intro">
+<svg viewBox="0 0 1000 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sch-intro" class="sch">
+<title id="sch-intro">Des données publiques aux outils, puis à l'étude ; le temps passé à chercher et mettre en forme diminue, celui de l'analyse augmente</title>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f5f6e"/></marker><marker id="fli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4e5a61"/></marker><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#b5473a" stroke-width="1.6"/></pattern></defs>
+<rect x="0" y="10" width="280" height="96" rx="4" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="140" y="44" class="t-title" text-anchor="middle" style="fill:#1c2429">Données publiques</text>
+<text x="140" y="70" class="t-soft" text-anchor="middle" style="fill:#1c2429">IGN, BRGM, DGFiP, SITG,</text>
+<text x="140" y="90" class="t-soft" text-anchor="middle" style="fill:#1c2429">cartes des communes</text>
+<line x1="282" y1="58" x2="356" y2="58" stroke="#1f5f6e" stroke-width="2" marker-end="url(#fl)"/>
+<rect x="360" y="10" width="280" height="96" rx="4" fill="#1f5f6e" stroke="#1f5f6e"/>
+<text x="500" y="44" class="t-title" text-anchor="middle" style="fill:#fff">Mes outils</text>
+<text x="500" y="70" class="t-soft" text-anchor="middle" style="fill:#fff" fill-opacity="0.88">Diachrone, API PPRN 74,</text>
+<text x="500" y="90" class="t-soft" text-anchor="middle" style="fill:#fff" fill-opacity="0.88">Lotimont, Carnet…</text>
+<line x1="642" y1="58" x2="716" y2="58" stroke="#1f5f6e" stroke-width="2" marker-end="url(#fl)"/>
+<rect x="720" y="10" width="280" height="96" rx="4" fill="#e9e5d6" stroke="#1f5f6e"/>
+<text x="860" y="44" class="t-title" text-anchor="middle" style="fill:#1c2429">L'étude</text>
+<text x="860" y="70" class="t-soft" text-anchor="middle" style="fill:#1c2429">cartes, coupes, modèle 3D,</text>
+<text x="860" y="90" class="t-soft" text-anchor="middle" style="fill:#1c2429">rapport G2 AVP</text>
+<text x="0" y="160" class="t-head">Temps passé sur un dossier</text>
+<text x="0" y="196" class="t-bold">À la main</text>
+<rect x="180" y="176" width="328" height="30" fill="#d9cea9" stroke="#4e5a61" stroke-opacity="0.35"/>
+<text x="344.0" y="196" class="t-soft" text-anchor="middle" style="fill:#1c2429">Chercher les données</text>
+<rect x="508" y="176" width="246" height="30" fill="#9eafb5" stroke="#4e5a61" stroke-opacity="0.35"/>
+<text x="631.0" y="196" class="t-soft" text-anchor="middle" style="fill:#1c2429">Mettre en forme</text>
+<rect x="754" y="176" width="246" height="30" fill="#1f5f6e" stroke="#4e5a61" stroke-opacity="0.35"/>
+<text x="877.0" y="196" class="t-soft" text-anchor="middle" style="fill:#fff">Analyser</text>
+<text x="0" y="244" class="t-bold">Avec les outils</text>
+<rect x="180" y="224" width="82" height="30" fill="#d9cea9" stroke="#4e5a61" stroke-opacity="0.35"/>
+<rect x="262" y="224" width="82" height="30" fill="#9eafb5" stroke="#4e5a61" stroke-opacity="0.35"/>
+<rect x="344" y="224" width="656" height="30" fill="#1f5f6e" stroke="#4e5a61" stroke-opacity="0.35"/>
+<text x="672.0" y="244" class="t-soft" text-anchor="middle" style="fill:#fff">Analyser, dimensionner, conseiller</text>
+<rect x="180" y="280" width="14" height="14" fill="#d9cea9" stroke="#4e5a61" stroke-opacity="0.5"/>
+<text x="202" y="292" class="t-soft">Chercher les données</text>
+<rect x="410" y="280" width="14" height="14" fill="#9eafb5" stroke="#4e5a61" stroke-opacity="0.5"/>
+<text x="432" y="292" class="t-soft">Mettre en forme</text>
+<rect x="640" y="280" width="14" height="14" fill="#1f5f6e" stroke="#4e5a61" stroke-opacity="0.5"/>
+<text x="662" y="292" class="t-soft">Analyser et conseiller</text>
+</svg>
+      <figcaption>Les données sont déjà publiques&nbsp;; les outils les rassemblent, les calent et les mettent en forme. Les heures que je passais à chercher des cartes, à les caler à la main et à recopier vont désormais aux tâches qui comptent&nbsp;: <strong>comprendre le site, dimensionner les ouvrages et conseiller</strong>. Proportions indicatives.</figcaption>
+    </figure>
+    <!-- /schemas:intro -->
+  </div>
+</section>
+
+<article class="project" id="diachrone">
+  <div class="wrap">
+    <div>
+      <h2>Diachrone</h2>
+      <p class="status">Opérationnel — version 55</p>
+      <dl class="spec">
+        <dt>Forme</dt>
+        <dd>Un seul fichier HTML, sans installation ni clé API</dd>
+        <dt>Données</dt>
+        <dd>IGN Géoplateforme, BRGM, DGFiP, cartes communales</dd>
+        <dt>Sortie</dt>
+        <dd>Rapport Word sur modèle balisé G2 AVP</dd>
+      </dl>
+    </div>
+    <div>
+      <p class="lead">Tout le contexte d'un terrain en une page, du cadastre au rapport.</p>
+      <p>On choisit une parcelle, et Diachrone <strong>réunit en une page tout ce qu'un géotechnicien doit savoir sur le terrain avant de s'y rendre</strong>, sans avoir à le chercher source par source&nbsp;: l'historique du site par les photographies aériennes IGN, <strong>datées millésime par millésime</strong> grâce aux graphes de mosaïquage, le plan cadastral, le contexte géologique, le retrait-gonflement des argiles, les cartes PPRN et d'aléas, l'altimétrie et les pentes.</p>
+      <ul>
+        <li><strong>Deux volets</strong>&nbsp;: étude géotechnique et gestion des eaux pluviales.</li>
+        <li><strong>Les cartes qui comptent pour l'étude, prêtes en un clic</strong>&nbsp;: parcelles cadastrales, vues aériennes actuelles et anciennes pour lire le site, retrait-gonflement des argiles, géologie, PPRN et aléas, le tout calibré pour le rapport.</li>
+        <li><strong>Un modèle 3D des terrassements et des ouvrages</strong> s'affiche sur le terrain naturel LiDAR, et se joint en annexe du rapport.</li>
+        <li><strong>Des coupes types de terrassement</strong>, dessinées automatiquement et exportables en formes PowerPoint modifiables (étape 4 ci-dessous).</li>
+        <li>En cours&nbsp;: module de géoréférencement des plans de réseaux (réponses DT-DICT).</li>
+        <li>Volontairement hors de l'outil pour l'instant&nbsp;: les tâches plus spécifiques, comme le travail sur les plans de masse. <strong>Non qu'elles soient impossibles, mais elles demandent une IA locale</strong>, pour que les données des projets ne sortent pas du bureau.</li>
+      </ul>
+      <p>Les cartes réglementaires sont recherchées sur les sites des communes, car <strong>les flux nationaux se sont révélés faux au droit de certaines parcelles</strong>&nbsp;: d'où l'API ci-dessous.</p>
+<!-- schemas:diachrone -->
+      <h3 class="sous-titre">Comment ça marche</h3>
+      <figure class="explic">
+<svg viewBox="0 0 1000 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sch-flux" class="sch">
+<title id="sch-flux">Fonctionnement de Diachrone : données publiques, traitements dans le navigateur, livrables</title>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f5f6e"/></marker><marker id="fli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4e5a61"/></marker><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#b5473a" stroke-width="1.6"/></pattern></defs>
+<text x="10" y="30" class="t-head">Données publiques</text>
+<text x="510" y="30" class="t-head" text-anchor="middle">Dans le navigateur</text>
+<text x="690" y="30" class="t-head">Livrables</text>
+<rect x="10" y="56" width="300" height="60" rx="3" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="26" y="81" class="t-bold">IGN Géoplateforme</text>
+<text x="26" y="102" class="t-soft">orthophotos datées, LiDAR HD, plan</text>
+<rect x="10" y="128" width="300" height="60" rx="3" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="26" y="153" class="t-bold">Cadastre DGFiP</text>
+<text x="26" y="174" class="t-soft">parcelles, plan cadastral officiel</text>
+<rect x="10" y="200" width="300" height="60" rx="3" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="26" y="225" class="t-bold">BRGM</text>
+<text x="26" y="246" class="t-soft">carte géologique, notice, argiles</text>
+<rect x="10" y="272" width="300" height="60" rx="3" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="26" y="297" class="t-bold">Communes, préfecture</text>
+<text x="26" y="318" class="t-soft">PPRN et cartes d'aléas en PDF</text>
+<rect x="10" y="344" width="300" height="60" rx="3" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="26" y="369" class="t-bold">Photothèque IGN</text>
+<text x="26" y="390" class="t-soft">clichés anciens à caler</text>
+<rect x="10" y="416" width="300" height="60" rx="3" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="26" y="441" class="t-bold">Géorisques</text>
+<text x="26" y="462" class="t-soft">arrêtés de catastrophe naturelle</text>
+<rect x="370" y="56" width="280" height="416" rx="4" fill="#1f5f6e"/>
+<text x="510" y="98" class="t-title" text-anchor="middle" style="fill:#fff">Diachrone</text>
+<text x="510" y="122" class="t-soft" text-anchor="middle" style="fill:#fff" fill-opacity="0.85">un seul fichier HTML, sans installation</text>
+<rect x="390" y="160" width="240" height="44" rx="3" fill="#fff" fill-opacity="0.13" stroke="#fff" stroke-opacity="0.45"/>
+<text x="510" y="188" class="t-bold" text-anchor="middle" style="fill:#fff">Assemble les données</text>
+<rect x="390" y="218" width="240" height="44" rx="3" fill="#fff" fill-opacity="0.13" stroke="#fff" stroke-opacity="0.45"/>
+<text x="510" y="246" class="t-bold" text-anchor="middle" style="fill:#fff">Cale cartes et clichés</text>
+<rect x="390" y="276" width="240" height="44" rx="3" fill="#fff" fill-opacity="0.13" stroke="#fff" stroke-opacity="0.45"/>
+<text x="510" y="304" class="t-bold" text-anchor="middle" style="fill:#fff">Analyse abords et pentes</text>
+<rect x="390" y="334" width="240" height="44" rx="3" fill="#fff" fill-opacity="0.13" stroke="#fff" stroke-opacity="0.45"/>
+<text x="510" y="362" class="t-bold" text-anchor="middle" style="fill:#fff">Dessine plans, coupes, 3D</text>
+<rect x="390" y="392" width="240" height="44" rx="3" fill="#fff" fill-opacity="0.13" stroke="#fff" stroke-opacity="0.45"/>
+<text x="510" y="420" class="t-bold" text-anchor="middle" style="fill:#fff">Rédige au format du rapport</text>
+<rect x="370" y="502" width="280" height="64" rx="3" fill="#e9e5d6" stroke="#1f5f6e" stroke-dasharray="5 4"/>
+<text x="510" y="529" class="t-bold" text-anchor="middle">API PPRN 74, serveur personnel</text>
+<text x="510" y="551" class="t-soft" text-anchor="middle">cartes communales calées à l'avance</text>
+<line x1="510" y1="502" x2="510" y2="476" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<line x1="310" y1="86" x2="366" y2="86" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<line x1="310" y1="158" x2="366" y2="158" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<line x1="310" y1="230" x2="366" y2="230" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<path d="M310,302 C345,302 345,534 366,534" fill="none" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<line x1="310" y1="374" x2="366" y2="374" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<line x1="310" y1="446" x2="366" y2="446" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="690" y="76" width="300" height="60" rx="3" fill="#e9e5d6" stroke="#c3c9c0"/>
+<text x="706" y="101" class="t-bold">Rapport Word G2 AVP</text>
+<text x="706" y="122" class="t-soft">sur le modèle balisé du bureau</text>
+<line x1="650" y1="106" x2="686" y2="106" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="690" y="156" width="300" height="60" rx="3" fill="#e9e5d6" stroke="#c3c9c0"/>
+<text x="706" y="181" class="t-bold">Fiche de reconnaissance</text>
+<text x="706" y="202" class="t-soft">PDF A4 pour le terrain</text>
+<line x1="650" y1="186" x2="686" y2="186" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="690" y="236" width="300" height="60" rx="3" fill="#e9e5d6" stroke="#c3c9c0"/>
+<text x="706" y="261" class="t-bold">Plans et cartes</text>
+<text x="706" y="282" class="t-soft">PNG à l'échelle, prêts à coller</text>
+<line x1="650" y1="266" x2="686" y2="266" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="690" y="316" width="300" height="60" rx="3" fill="#e9e5d6" stroke="#c3c9c0"/>
+<text x="706" y="341" class="t-bold">Coupes types, modèle 3D</text>
+<text x="706" y="362" class="t-soft">terrassements, soutènements</text>
+<line x1="650" y1="346" x2="686" y2="346" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="690" y="396" width="300" height="60" rx="3" fill="#e9e5d6" stroke="#c3c9c0"/>
+<text x="706" y="421" class="t-bold">Extrait cadastral</text>
+<text x="706" y="442" class="t-soft">PDF au format DGFiP</text>
+<line x1="650" y1="426" x2="686" y2="426" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+</svg>
+        <figcaption><strong>Diachrone ne stocke rien et n'a pas de serveur</strong>&nbsp;: il interroge les services publics depuis le navigateur, assemble, cale et dessine, puis produit les pièces du rapport. Seules les cartes communales passent par l'API PPRN, qui les a géoréférencées à l'avance.</figcaption>
+      </figure>
+      <h3 class="sous-titre">Pas à pas sur un dossier</h3>
+      <figure class="explic">
+<svg viewBox="0 0 1000 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sch-etapes" class="sch">
+<title id="sch-etapes">Les cinq étapes d'une étude dans Diachrone</title>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f5f6e"/></marker><marker id="fli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4e5a61"/></marker><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#b5473a" stroke-width="1.6"/></pattern></defs>
+<line x1="60" y1="50" x2="975" y2="50" stroke="#1c2429" stroke-width="1.5" marker-end="url(#fli)"/>
+<circle cx="100" cy="50" r="21" fill="#1f5f6e"/>
+<text x="100" y="57" class="t-bold" text-anchor="middle" style="fill:#fff">1</text>
+<text x="100" y="108" class="t-title" text-anchor="middle">Parcelle</text>
+<text x="100" y="136" class="t-soft" text-anchor="middle">clic sur l'orthophoto</text>
+<text x="100" y="159" class="t-soft" text-anchor="middle">commune, altitude, pente</text>
+<circle cx="300" cy="50" r="21" fill="#1f5f6e"/>
+<text x="300" y="57" class="t-bold" text-anchor="middle" style="fill:#fff">2</text>
+<text x="300" y="108" class="t-title" text-anchor="middle">Contexte</text>
+<text x="300" y="136" class="t-soft" text-anchor="middle">géologie, argiles, aléas</text>
+<text x="300" y="159" class="t-soft" text-anchor="middle">études voisines, abords</text>
+<circle cx="500" cy="50" r="21" fill="#1f5f6e"/>
+<text x="500" y="57" class="t-bold" text-anchor="middle" style="fill:#fff">3</text>
+<text x="500" y="108" class="t-title" text-anchor="middle">Historique</text>
+<text x="500" y="136" class="t-soft" text-anchor="middle">millésimes IGN datés</text>
+<text x="500" y="159" class="t-soft" text-anchor="middle">clichés anciens calés</text>
+<circle cx="700" cy="50" r="21" fill="#1f5f6e"/>
+<text x="700" y="57" class="t-bold" text-anchor="middle" style="fill:#fff">4</text>
+<text x="700" y="108" class="t-title" text-anchor="middle">Projet</text>
+<text x="700" y="136" class="t-soft" text-anchor="middle">plan de masse calé</text>
+<text x="700" y="159" class="t-soft" text-anchor="middle">coupes, modèle 3D</text>
+<circle cx="900" cy="50" r="21" fill="#1f5f6e"/>
+<text x="900" y="57" class="t-bold" text-anchor="middle" style="fill:#fff">5</text>
+<text x="900" y="108" class="t-title" text-anchor="middle">Rapport</text>
+<text x="900" y="136" class="t-soft" text-anchor="middle">Word G2 AVP sur modèle</text>
+<text x="900" y="159" class="t-soft" text-anchor="middle">fiche terrain, PNG, PDF</text>
+</svg>
+        <figcaption>Le même ordre que l'étude elle-même&nbsp;: on part de la parcelle et on finit sur le rapport, chaque étape alimentant la suivante. Les cinq étapes, en images, ci-dessous.</figcaption>
+      </figure>
+      <section class="etape">
+        <h4><span class="num">1</span>La parcelle</h4>
+        <p>Tout part de la parcelle, choisie sur l'orthophotographie avec les numéros cadastraux. Diachrone affiche aussitôt la commune, la carte réglementaire au droit du site, <strong>l'altitude, le dénivelé et la pente</strong>, et prépare les plans de situation à l'échelle du rapport.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/diachrone-parcelles.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-parcelles.jpg" width="1512" height="715" alt="Diachrone : sélection d'une parcelle sur l'orthophotographie, commune et zonage réglementaire à droite" loading="lazy"></a>
+          <figcaption>La parcelle choisie sur l'orthophotographie&nbsp;; à droite, la commune et la carte réglementaire au droit du site, altitude, dénivelé et pente.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">2</span>Le contexte</h4>
+        <p>Géologie et notice BRGM, retrait-gonflement des argiles, sismicité, hors-gel, et surtout <strong>les cartes PPRN et d'aléas de la commune, calées automatiquement</strong> par l'API PPRN avec l'écart de calage affiché, ou déposées en PDF depuis le site de la commune&nbsp;: Diachrone lit le PDF, le cale lui-même au droit du site et extrait la légende de son cartouche. <strong>La zone réglementaire se lit sur la carte qui fait foi</strong>, pas sur un flux national approximatif.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/diachrone-situation.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-situation.jpg" width="1512" height="715" alt="Plans de situation IGN et orthophotographie à l'échelle du rapport, sismicité, altimétrie et hors-gel, documents PPRN de la commune" loading="lazy"></a>
+          <figcaption>Plans de situation au 1/5 000 à la largeur d'image du rapport, zone de sismicité, altimétrie, pente et mise hors-gel, puis les documents PPRN officiels de la commune.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/diachrone-pprn-carte.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-pprn-carte.jpg" width="1600" height="653" alt="Carte réglementaire du PPRN calée au droit de la parcelle : vue d'ensemble à gauche, zoom à droite, parcelle repérée en jaune parmi les zones rouges, bleues et blanches" loading="lazy"></a>
+          <figcaption>La carte réglementaire du PPRN, calée au droit du site&nbsp;: vue d'ensemble et zoom, la parcelle repérée en jaune parmi les zones rouges (risque fort), bleues (constructible sous conditions) et blanches, chaque zone portant son numéro.</figcaption>
+        </figure>
+        <figure class="capture petite">
+          <a href="img/diachrone-pprn-legende.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-pprn-legende.jpg" width="558" height="840" alt="Légende de la carte réglementaire du PPRN : zones rouge, bleue et blanche, numéros de zone, limites" loading="lazy"></a>
+          <figcaption>La légende, extraite du cartouche de la carte&nbsp;: elle accompagne l'extrait dans le rapport.</figcaption>
+        </figure>
+        <figure class="capture">
+          <a href="img/diachrone-aleas.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-aleas.jpg" width="1512" height="715" alt="Carte des aléas naturels calée automatiquement, parcelle repérée" loading="lazy"></a>
+          <figcaption>La carte des aléas naturels, calée automatiquement (écart moyen indiqué), avec les environs et le secteur du site.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">3</span>L'historique du site</h4>
+        <p>Les millésimes IGN sont datés grâce aux graphes de mosaïquage, et <strong>les clichés anciens de la photothèque sont calés par l'outil lui-même</strong> sur l'orthophotographie. L'intérêt pour le géotechnicien est de voir ce que le terrain ne montre plus&nbsp;: <strong>mouvements de terrain, remblaiements, anciennes tranchées ou excavations, activités ayant pu polluer les sols</strong>. La seule limite est celle des archives&nbsp;: les plus anciens clichés aériens datent des années 1920.</p>
+        <p><strong>Un exemple d'application</strong>, pour montrer ce que l'outil permet de lire&nbsp;: les clichés ci-dessous sont ceux d'une carrière de ma conjointe, à Montluçon, exploitée dans <strong>des diorites quartziques et des granites</strong> à reliques de roches métamorphiques (anatexites, amphibolites). Elle est en pleine exploitation dans les années 1950&nbsp;: on suit <strong>le front de taille qui progresse</strong> d'un cliché à l'autre. La production s'arrête dans les années 1960, faute de rentabilité et parce que la carrière était trop proche des habitations, puis <strong>la végétation reprend la zone</strong> jusqu'à l'effacer complètement. À l'amont, <strong>une partie de la carrière a été remblayée</strong> pour la sécuriser et créer une zone plate, sur laquelle des habitations ont été construites&nbsp;: exactement le genre d'information qu'un sondage isolé ne donne pas.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/diachrone-cliches-anciens.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-cliches-anciens.jpg" width="1600" height="672" alt="Liste des clichés aériens anciens couvrant le site, de 1946 à 1998 : date, mission, numéro, type, échelle, chance de calage, distance au site et état du calage" loading="lazy"></a>
+          <figcaption>Les clichés anciens couvrant le site, ici de 1946 à 1998&nbsp;: date, mission, numéro, noir et blanc, couleur ou infrarouge, échelle, chance de calage et distance au site. Chaque cliché se cale d'un clic, par corrélation des contours.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/diachrone-cliches-cales.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-cliches-cales.jpg" width="1600" height="614" alt="La même liste une fois les clichés calés : nombre de points homologues et écart de calage en mètres pour chaque cliché" loading="lazy"></a>
+          <figcaption>Les mêmes clichés une fois calés&nbsp;: pour chacun, le nombre de points homologues et l'écart obtenu, de ±1,1 à ±1,6 m le plus souvent. Quand le paysage a trop changé, un calage approché par corrélation des contours (±6 à ±13 m) prend le relais, signalé comme tel.</figcaption>
+        </figure>
+        </div>
+        <div class="frise">
+          <figure class="vue">
+            <div class="vue-img"><img src="img/carriere-1946.jpg" width="1100" height="760" alt="Vue aérienne de 1946 : carrière claire en exploitation au centre de la parcelle" loading="lazy">
+<svg viewBox="0 0 1100 760" aria-hidden="true"><defs><marker id="fa1946" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0.5 L9.5,5 L0,9.5 z" fill="#fff"/></marker></defs><line x1="830" y1="120" x2="800" y2="300" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="830" y1="120" x2="800" y2="300" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1946)"/><rect x="658" y="90" width="343" height="58" rx="4" fill="#fff" stroke="#1c2429" stroke-width="2"/><text x="830" y="131" text-anchor="middle">front de taille</text><line x1="330" y1="660" x2="560" y2="520" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="330" y1="660" x2="560" y2="520" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1946)"/><rect x="169" y="630" width="322" height="58" rx="4" fill="#fff" stroke="#1c2429" stroke-width="2"/><text x="330" y="671" text-anchor="middle">zone exploitée</text><line x1="320" y1="70" x2="425" y2="172" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="320" y1="70" x2="425" y2="172" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1946)"/><rect x="22" y="40" width="595" height="58" rx="4" fill="#fff" stroke="#e0a800" stroke-width="5"/><text x="320" y="81" text-anchor="middle">limite parcellaire actuelle</text></svg></div>
+            <figcaption><strong>1946.</strong> La carrière est ouverte&nbsp;: la zone exploitée, claire, tranche sur les prés, le front de taille se lit en bordure nord.</figcaption>
+          </figure>
+          <figure class="vue">
+            <div class="vue-img"><img src="img/carriere-1954.jpg" width="1100" height="760" alt="Vue aérienne de 1954 : le front de taille a progressé vers le nord-ouest" loading="lazy">
+<svg viewBox="0 0 1100 760" aria-hidden="true"><defs><marker id="fa1954" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0.5 L9.5,5 L0,9.5 z" fill="#fff"/></marker></defs><line x1="250" y1="110" x2="420" y2="280" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="250" y1="110" x2="420" y2="280" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1954)"/><rect x="68" y="80" width="364" height="58" rx="4" fill="#fff" stroke="#1c2429" stroke-width="2"/><text x="250" y="121" text-anchor="middle">avancée du front</text><line x1="340" y1="690" x2="505" y2="588" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="340" y1="690" x2="505" y2="588" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1954)"/><rect x="42" y="660" width="595" height="58" rx="4" fill="#fff" stroke="#e0a800" stroke-width="5"/><text x="340" y="701" text-anchor="middle">limite parcellaire actuelle</text></svg></div>
+            <figcaption><strong>1954.</strong> Pleine exploitation&nbsp;: le front de taille a progressé vers le nord-ouest.</figcaption>
+          </figure>
+          <figure class="vue">
+            <div class="vue-img"><img src="img/carriere-1962.jpg" width="1100" height="760" alt="Vue aérienne de 1962 : bâtiments sur la zone, végétation sur les talus, ancien front encore net" loading="lazy">
+<svg viewBox="0 0 1100 760" aria-hidden="true"><defs><marker id="fa1962" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0.5 L9.5,5 L0,9.5 z" fill="#fff"/></marker></defs><line x1="900" y1="110" x2="770" y2="290" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="900" y1="110" x2="770" y2="290" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1962)"/><rect x="760" y="80" width="280" height="58" rx="4" fill="#fff" stroke="#1c2429" stroke-width="2"/><text x="900" y="121" text-anchor="middle">ancien front</text><line x1="330" y1="680" x2="600" y2="520" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="330" y1="680" x2="600" y2="520" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1962)"/><rect x="211" y="650" width="238" height="58" rx="4" fill="#fff" stroke="#1c2429" stroke-width="2"/><text x="330" y="691" text-anchor="middle">végétation</text><line x1="320" y1="70" x2="422" y2="170" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="320" y1="70" x2="422" y2="170" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1962)"/><rect x="22" y="40" width="595" height="58" rx="4" fill="#fff" stroke="#e0a800" stroke-width="5"/><text x="320" y="81" text-anchor="middle">limite parcellaire actuelle</text></svg></div>
+            <figcaption><strong>1962.</strong> L'extraction s'arrête dans les années 1960&nbsp;: des bâtiments occupent la zone, la végétation gagne les talus, l'ancien front reste net.</figcaption>
+          </figure>
+          <figure class="vue">
+            <div class="vue-img"><img src="img/carriere-1973.jpg" width="1100" height="760" alt="Vue aérienne de 1973 : l'ancienne carrière est boisée" loading="lazy">
+<svg viewBox="0 0 1100 760" aria-hidden="true"><defs><marker id="fa1973" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0.5 L9.5,5 L0,9.5 z" fill="#fff"/></marker></defs><line x1="820" y1="640" x2="600" y2="520" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="820" y1="640" x2="600" y2="520" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1973)"/><rect x="690" y="610" width="259" height="58" rx="4" fill="#fff" stroke="#1c2429" stroke-width="2"/><text x="820" y="651" text-anchor="middle">zone boisée</text><line x1="320" y1="70" x2="425" y2="172" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="320" y1="70" x2="425" y2="172" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1973)"/><rect x="22" y="40" width="595" height="58" rx="4" fill="#fff" stroke="#e0a800" stroke-width="5"/><text x="320" y="81" text-anchor="middle">limite parcellaire actuelle</text></svg></div>
+            <figcaption><strong>1973.</strong> Dix ans plus tard, l'ancienne carrière est boisée&nbsp;: depuis le sol, plus rien ne la signale.</figcaption>
+          </figure>
+          <figure class="vue">
+            <div class="vue-img"><img src="img/carriere-1985.jpg" width="1100" height="760" alt="Vue aérienne de 1985 : habitations sur la partie amont remblayée, forêt dense sur le reste de l'ancienne carrière" loading="lazy">
+<svg viewBox="0 0 1100 760" aria-hidden="true"><defs><marker id="fa1985" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0.5 L9.5,5 L0,9.5 z" fill="#fff"/></marker></defs><line x1="330" y1="70" x2="520" y2="262" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="330" y1="70" x2="520" y2="262" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1985)"/><rect x="74" y="40" width="511" height="58" rx="4" fill="#fff" stroke="#1c2429" stroke-width="2"/><text x="330" y="81" text-anchor="middle">habitations sur remblai</text><line x1="340" y1="690" x2="505" y2="588" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="340" y1="690" x2="505" y2="588" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa1985)"/><rect x="42" y="660" width="595" height="58" rx="4" fill="#fff" stroke="#e0a800" stroke-width="5"/><text x="340" y="701" text-anchor="middle">limite parcellaire actuelle</text></svg></div>
+            <figcaption><strong>1985.</strong> À l'amont, une partie de la carrière a été remblayée pour la sécuriser et créer une zone plate&nbsp;: les habitations s'y sont construites. Le bois s'est refermé sur le reste.</figcaption>
+          </figure>
+          <figure class="vue">
+            <div class="vue-img"><img src="img/carriere-2024.jpg" width="1100" height="760" alt="Orthophotographie récente : parcelle boisée, maisons en bordure de route" loading="lazy">
+<svg viewBox="0 0 1100 760" aria-hidden="true"><defs><marker id="fa2024" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0.5 L9.5,5 L0,9.5 z" fill="#fff"/></marker></defs><line x1="830" y1="660" x2="600" y2="500" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="830" y1="660" x2="600" y2="500" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa2024)"/><rect x="638" y="630" width="385" height="58" rx="4" fill="#fff" stroke="#1c2429" stroke-width="2"/><text x="830" y="671" text-anchor="middle">ancienne carrière</text><line x1="320" y1="70" x2="425" y2="172" stroke="#1c2429" stroke-width="9" stroke-linecap="round"/><line x1="320" y1="70" x2="425" y2="172" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#fa2024)"/><rect x="22" y="40" width="595" height="58" rx="4" fill="#fff" stroke="#e0a800" stroke-width="5"/><text x="320" y="81" text-anchor="middle">limite parcellaire actuelle</text></svg></div>
+            <figcaption><strong>2024-2025.</strong> Aujourd'hui&nbsp;: un bois et des maisons. Sans les clichés anciens, ni le front, ni les remblais éventuels ne se devinent.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">4</span>Le projet et ses terrassements</h4>
+        <p>Sur le plan de masse calé, Diachrone lit <strong>le terrain naturel LiDAR à chaque angle du bâti</strong> et en déduit la profondeur de fouille angle par angle (ici de −2,65 m à −7,46 m sous le terrain, et 0,43 m de remblai à l'angle F). On fixe la cote du fond de fouille en NGF, la surlargeur de travail, le caractère provisoire ou définitif du soutènement et le statut des cotes du projet&nbsp;; les cotes du plan du géomètre peuvent recaler ou remplacer le MNT. L'outil dessine alors <strong>l'emprise des terrassements</strong> et des lignes de coupe perpendiculaires aux façades, puis <strong>les coupes types à l'échelle, en cotes NGF, avec la limite parcellaire</strong>&nbsp;: un talus provisoire à 3H/2V quand la place le permet, et, quand la hauteur à soutenir en limite devient trop grande, un préterrassement en tête puis un mur en blocs béton ou en enrochement, avec massif drainant et drain en pied. Le tout se vérifie d'un coup d'œil sur <strong>le modèle 3D</strong>, joint en annexe du rapport.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/diachrone-terrassements-saisie.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-terrassements-saisie.jpg" width="1600" height="632" alt="Formulaire de Diachrone : terrain naturel LiDAR aux angles A à F, profondeur sous le terrain, surlargeur, fond de fouille, type de soutènement" loading="lazy"></a>
+          <figcaption>La saisie&nbsp;: terrain naturel LiDAR à chaque angle et profondeur correspondante, cotes du plan pour recaler le MNT, surlargeur de travail, fond de fouille en NGF, soutènement provisoire ou définitif, statut des cotes du projet.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/diachrone-terrassements-coupe-c1.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-terrassements-coupe-c1.jpg" width="1404" height="681" alt="Coupe type C1 : talus provisoire à 3H/2V de 5,67 m de haut entre le fond de fouille et le terrain naturel, limite parcellaire à 9,75 m" loading="lazy"></a>
+          <figcaption>Coupe C1&nbsp;: la place suffit, un talus provisoire à 3H/2V de 5,67 m de haut tient dans la parcelle.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/diachrone-terrassements-coupe-c2.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-terrassements-coupe-c2.jpg" width="1333" height="622" alt="Coupe type C2 : préterrassement à 3H/2V en tête puis mur en blocs béton de 1,98 m avec massif drainant, limite parcellaire à 10,50 m" loading="lazy"></a>
+          <figcaption>Coupe C2&nbsp;: la limite parcellaire est trop proche pour un simple talus. Préterrassement à 3H/2V en tête, qui ramène la hauteur à soutenir de 7,53 m à 1,98 m, puis mur en blocs béton ou enrochement, massif drainant et drain en pied.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/diachrone-terrassements-3d.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/diachrone-terrassements-3d.jpg" width="1600" height="655" alt="Modèle 3D des terrassements sur le terrain naturel LiDAR : fond de fouille, talus et préterrassements, remblai, mur en blocs béton, villa schématique et bâti voisin, coupes C1 et C2 repérées" loading="lazy"></a>
+          <figcaption>Le modèle 3D sur le LiDAR HD à 0,25 m&nbsp;: fond de fouille et surlargeur, talus et préterrassements en déblai, remblai de l'accès de plain-pied, mur en blocs béton de trois rangs, villa schématique et bâti voisin, coupes C1 et C2 repérées.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">5</span>Le rapport</h4>
+        <p>Chaque pièce part dans <strong>le rapport Word G2 AVP, sur le modèle balisé du bureau</strong>&nbsp;: cartes au format attendu, paragraphes de contexte rédigés dans la forme du rapport, coupes et modèle 3D en annexe, et une fiche de reconnaissance à emporter sur le terrain. Il reste à faire ce qui compte&nbsp;: lire le site, choisir, dimensionner.</p>
+      </section>
+      <h3 class="sous-titre">Ce que ça change</h3>
+      <figure class="explic">
+<svg viewBox="0 0 1000 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sch-change" class="sch">
+<title id="sch-change">Ce que change Diachrone par rapport à une recherche manuelle</title>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f5f6e"/></marker><marker id="fli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4e5a61"/></marker><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#b5473a" stroke-width="1.6"/></pattern></defs>
+<rect x="0" y="10" width="480" height="250" rx="4" fill="#e2e6df" stroke="#c3c9c0"/>
+<rect x="520" y="10" width="480" height="250" rx="4" fill="#e9e5d6" stroke="#1f5f6e"/>
+<text x="26" y="50" class="t-title">Sans outil dédié</text>
+<text x="546" y="50" class="t-title" style="fill:#1f5f6e">Avec Diachrone</text>
+<line x1="486" y1="135" x2="516" y2="135" stroke="#1f5f6e" stroke-width="2" marker-end="url(#fl)"/>
+<circle cx="34" cy="90" r="4" fill="#4e5a61"/><text x="50" y="96" class="t-item">Une source par site, une donnée à la fois</text>
+<circle cx="554" cy="90" r="4" fill="#1f5f6e"/><text x="570" y="96" class="t-item">Toutes les sources, au droit de la parcelle</text>
+<circle cx="34" cy="136" r="4" fill="#4e5a61"/><text x="50" y="142" class="t-item">Cartes PDF calées à la main, à l'œil</text>
+<circle cx="554" cy="136" r="4" fill="#1f5f6e"/><text x="570" y="142" class="t-item">Cartes calées automatiquement, écart affiché</text>
+<circle cx="34" cy="182" r="4" fill="#4e5a61"/><text x="50" y="188" class="t-item">Recopie manuelle dans le rapport</text>
+<circle cx="554" cy="182" r="4" fill="#1f5f6e"/><text x="570" y="188" class="t-item">Paragraphes et figures prêts pour le rapport</text>
+<circle cx="34" cy="228" r="4" fill="#4e5a61"/><text x="50" y="234" class="t-item">Qualité variable d'un dossier à l'autre</text>
+<circle cx="554" cy="228" r="4" fill="#1f5f6e"/><text x="570" y="234" class="t-item">La même rigueur sur chaque dossier</text>
+</svg>
+        <figcaption>Le temps gagné va à l'analyse, et surtout <strong>le contexte réglementaire est lu sur la carte qui fait foi</strong>, calée au droit de la parcelle.</figcaption>
+      </figure>
+      <!-- /schemas:diachrone -->
+    </div>
+  </div>
+</article>
+
+<article class="project" id="api-pprn">
+  <div class="wrap">
+    <div>
+      <h2>API PPRN 74</h2>
+      <p class="status">En cours — pilote sur une dizaine de communes</p>
+      <dl class="spec">
+        <dt>Forme</dt>
+        <dd>API hébergée sur un serveur personnel (Proxmox, conteneur LXC), exposée en HTTPS</dd>
+        <dt>Méthode</dt>
+        <dd>Corrélation des contours sur le cadastre ou l'orthophoto, puis points homologues (RANSAC, moindres carrés)</dd>
+        <dt>Contrôle</dt>
+        <dd>Écart moyen mesuré en mètres pour chaque carte&nbsp;; publiée seulement sous 8&nbsp;m</dd>
+        <dt>Couverture</dt>
+        <dd>Haute-Savoie, puis Savoie et Pays de Gex</dd>
+        <dt>Consommée par</dt>
+        <dd>Diachrone</dd>
+      </dl>
+    </div>
+    <div>
+      <p class="lead">Les cartes PPRN et d'aléas de chaque commune, géoréférencées automatiquement et servies au droit d'une parcelle.</p>
+      <p>Les cartes réglementaires et d'aléas publiées par les communes sont <strong>des images sans coordonnées</strong>, et les flux nationaux se sont révélés faux au droit des parcelles. En pratique, chaque ingénieur ouvre donc le PDF de la commune et y cherche la parcelle à l'œil, à chaque étude. <strong>À ma connaissance, aucun bureau d'études ne dispose d'un service qui fasse ce travail une fois pour toutes.</strong></p>
+      <p>L'API récupère les documents de chaque commune, <strong>les cale avec la technique mise au point pour Diachrone</strong>, en extrait les zones et les sert sans latence à la parcelle demandée, <strong>avec l'écart de calage mesuré</strong>. Aucune carte n'est calée à la main&nbsp;; les échecs sont repris lors des passages suivants.</p>
+      <ul>
+        <li><strong>Priorité aux cartes réglementaires</strong>, qui doivent être calées sur toutes les communes.</li>
+        <li>Prévu&nbsp;: zonage des eaux pluviales du Grand Annecy, pour le volet eaux pluviales de Diachrone.</li>
+      </ul>
+<!-- schemas:api -->
+      <h3 class="sous-titre">Comment une carte est calée</h3>
+      <figure class="explic">
+<svg viewBox="0 0 1000 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sch-calage" class="sch">
+<title id="sch-calage">Comment l'API cale automatiquement une carte PPRN sur la parcelle</title>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f5f6e"/></marker><marker id="fli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4e5a61"/></marker><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#b5473a" stroke-width="1.6"/></pattern></defs>
+<text x="0" y="30" class="t-head">Chaîne de calage, sans intervention</text>
+<text x="580" y="30" class="t-head">Ce que voit la machine</text>
+<circle cx="18" cy="68" r="16" fill="#1f5f6e"/>
+<text x="18" y="74" class="t-bold" text-anchor="middle" style="fill:#fff">1</text>
+<text x="48" y="74" class="t-bold">Fiche communale de la préfecture</text>
+<text x="48" y="96" class="t-soft">Les PDF du PPRN sont téléchargés : zonage réglementaire</text>
+<text x="48" y="116" class="t-soft">en priorité, carte des aléas sinon.</text>
+<line x1="18" y1="86" x2="18" y2="130" stroke="#c3c9c0" stroke-width="1.5"/>
+<circle cx="18" cy="148" r="16" fill="#1f5f6e"/>
+<text x="18" y="154" class="t-bold" text-anchor="middle" style="fill:#fff">2</text>
+<text x="48" y="154" class="t-bold">Lecture de l'échelle sur la carte</text>
+<text x="48" y="176" class="t-soft">« Échelle 1/5 000 », « 1:10000 »… ; à défaut, les échelles</text>
+<text x="48" y="196" class="t-soft">usuelles sont essayées tour à tour.</text>
+<line x1="18" y1="166" x2="18" y2="210" stroke="#c3c9c0" stroke-width="1.5"/>
+<circle cx="18" cy="228" r="16" fill="#1f5f6e"/>
+<text x="18" y="234" class="t-bold" text-anchor="middle" style="fill:#fff">3</text>
+<text x="48" y="234" class="t-bold">Choix de la référence</text>
+<text x="48" y="256" class="t-soft">Plan cadastral si la carte est dessinée sur le cadastre,</text>
+<text x="48" y="276" class="t-soft">orthophoto ou bâti et routes IGN si elle est sur fond topo.</text>
+<line x1="18" y1="246" x2="18" y2="290" stroke="#c3c9c0" stroke-width="1.5"/>
+<circle cx="18" cy="308" r="16" fill="#1f5f6e"/>
+<text x="18" y="314" class="t-bold" text-anchor="middle" style="fill:#fff">4</text>
+<text x="48" y="314" class="t-bold">Corrélation des contours</text>
+<text x="48" y="336" class="t-soft">La référence, à l'échelle de la carte, est cherchée sur toute</text>
+<text x="48" y="356" class="t-soft">la carte : position, échelle et rotation, plusieurs candidats.</text>
+<line x1="18" y1="326" x2="18" y2="370" stroke="#c3c9c0" stroke-width="1.5"/>
+<circle cx="18" cy="388" r="16" fill="#1f5f6e"/>
+<text x="18" y="394" class="t-bold" text-anchor="middle" style="fill:#fff">5</text>
+<text x="48" y="394" class="t-bold">Affinage</text>
+<text x="48" y="416" class="t-soft">Points homologues autour du site, RANSAC puis moindres</text>
+<text x="48" y="436" class="t-soft">carrés ; l'écart moyen est calculé en mètres.</text>
+<line x1="18" y1="406" x2="18" y2="450" stroke="#c3c9c0" stroke-width="1.5"/>
+<circle cx="18" cy="468" r="16" fill="#1f5f6e"/>
+<text x="18" y="474" class="t-bold" text-anchor="middle" style="fill:#fff">6</text>
+<text x="48" y="474" class="t-bold">Contrôle</text>
+<text x="48" y="496" class="t-soft">Écart ≤ 8 m : publiée. Au-delà : « à revoir ». Échec :</text>
+<text x="48" y="516" class="t-soft">reprise automatique au passage suivant.</text>
+<line x1="18" y1="486" x2="18" y2="530" stroke="#c3c9c0" stroke-width="1.5"/>
+<circle cx="18" cy="548" r="16" fill="#1f5f6e"/>
+<text x="18" y="554" class="t-bold" text-anchor="middle" style="fill:#fff">7</text>
+<text x="48" y="554" class="t-bold">Service au droit de la parcelle</text>
+<text x="48" y="576" class="t-soft">Zones vectorisées, extrait recadré et écart de calage,</text>
+<text x="48" y="596" class="t-soft">servis en HTTPS à Diachrone en une requête.</text>
+<g transform="translate(580,52)">
+<clipPath id="clip-pdf"><rect x="0" y="0" width="400" height="150"/></clipPath>
+<rect x="0" y="0" width="400" height="150" fill="#f6f4ec" stroke="#c3c9c0"/>
+<g clip-path="url(#clip-pdf)">
+<polygon points="0.0,70.0 0.0,40.0 60.0,30.0 130.0,52.0 175.0,95.0 160.0,150.0 110.0,150.0 120.0,110.0 90.0,75.0 40.0,60.0" fill="#3f7a9c" fill-opacity="0.28"/>
+<polygon points="300.0,0.0 400.0,0.0 400.0,60.0 340.0,50.0" fill="#3f7a9c" fill-opacity="0.28"/>
+<polygon points="0.0,150.0 0.0,70.0 40.0,60.0 90.0,75.0 120.0,110.0 110.0,150.0" fill="#b5473a" fill-opacity="0.22"/>
+<polygon points="0.0,150.0 0.0,70.0 40.0,60.0 90.0,75.0 120.0,110.0 110.0,150.0" fill="url(#hach)" fill-opacity="0.55"/>
+<g stroke-opacity="0.85"><polygon points="0.0,84.0 400.0,40.0 400.0,56.0 0.0,100.0" fill="#fff" fill-opacity="0.6" stroke="#1c2429" stroke-width="1"/><polygon points="-6.0,0.0 57.9,0.0 62.0,77.2 0.0,84.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="57.9,0.0 125.8,0.0 128.0,69.9 62.0,77.2" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="125.8,0.0 185.6,0.0 186.0,63.5 128.0,69.9" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="185.6,0.0 259.7,0.0 258.0,55.6 186.0,63.5" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="259.7,0.0 336.0,0.0 332.0,47.5 258.0,55.6" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="336.0,0.0 406.0,0.0 400.0,40.0 332.0,47.5" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="0.0,100.0 48.0,94.7 51.8,150.0 5.0,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="48.0,94.7 118.0,87.0 120.0,150.0 51.8,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="118.0,87.0 198.0,78.2 198.1,150.0 120.0,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="198.0,78.2 276.0,69.6 274.1,150.0 198.1,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="276.0,69.6 352.0,61.3 348.2,150.0 274.1,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="352.0,61.3 400.0,56.0 395.0,150.0 348.2,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><rect x="20" y="20" width="26" height="18" fill="#4e5a61" fill-opacity="0.55"/><rect x="150" y="18" width="30" height="20" fill="#4e5a61" fill-opacity="0.55"/><rect x="280" y="14" width="24" height="22" fill="#4e5a61" fill-opacity="0.55"/><rect x="70" y="112" width="28" height="18" fill="#4e5a61" fill-opacity="0.55"/><rect x="236" y="108" width="30" height="22" fill="#4e5a61" fill-opacity="0.55"/><rect x="372" y="100" width="20" height="18" fill="#4e5a61" fill-opacity="0.55"/></g>
+<text x="28" y="128" class="t-code" style="fill:#b5473a">R1</text>
+<text x="92" y="48" class="t-code" style="fill:#3f7a9c">B2</text>
+<text x="356" y="36" class="t-code" style="fill:#3f7a9c">B1</text>
+</g>
+<rect x="290" y="118" width="102" height="24" fill="#fff" fill-opacity="0.92" stroke="#4e5a61" stroke-width="0.8"/>
+<text x="341" y="135" class="t-code" text-anchor="middle" style="fill:#1c2429">Échelle 1/5 000</text>
+</g>
+<text x="780" y="224" class="t-soft" text-anchor="middle">1–2 · la carte PDF : une image et un cartouche d'échelle</text>
+<g transform="translate(580,248)">
+<clipPath id="clip-recherche"><rect x="0" y="0" width="400" height="150"/></clipPath>
+<rect x="0" y="0" width="400" height="150" fill="#f6f4ec" stroke="#c3c9c0"/>
+<g clip-path="url(#clip-recherche)">
+<polygon points="0.0,70.0 0.0,40.0 60.0,30.0 130.0,52.0 175.0,95.0 160.0,150.0 110.0,150.0 120.0,110.0 90.0,75.0 40.0,60.0" fill="#3f7a9c" fill-opacity="0.28"/>
+<polygon points="300.0,0.0 400.0,0.0 400.0,60.0 340.0,50.0" fill="#3f7a9c" fill-opacity="0.28"/>
+<polygon points="0.0,150.0 0.0,70.0 40.0,60.0 90.0,75.0 120.0,110.0 110.0,150.0" fill="#b5473a" fill-opacity="0.22"/>
+<polygon points="0.0,150.0 0.0,70.0 40.0,60.0 90.0,75.0 120.0,110.0 110.0,150.0" fill="url(#hach)" fill-opacity="0.55"/>
+<g stroke-opacity="0.85"><polygon points="0.0,84.0 400.0,40.0 400.0,56.0 0.0,100.0" fill="#fff" fill-opacity="0.6" stroke="#1c2429" stroke-width="1"/><polygon points="-6.0,0.0 57.9,0.0 62.0,77.2 0.0,84.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="57.9,0.0 125.8,0.0 128.0,69.9 62.0,77.2" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="125.8,0.0 185.6,0.0 186.0,63.5 128.0,69.9" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="185.6,0.0 259.7,0.0 258.0,55.6 186.0,63.5" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="259.7,0.0 336.0,0.0 332.0,47.5 258.0,55.6" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="336.0,0.0 406.0,0.0 400.0,40.0 332.0,47.5" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="0.0,100.0 48.0,94.7 51.8,150.0 5.0,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="48.0,94.7 118.0,87.0 120.0,150.0 51.8,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="118.0,87.0 198.0,78.2 198.1,150.0 120.0,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="198.0,78.2 276.0,69.6 274.1,150.0 198.1,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="276.0,69.6 352.0,61.3 348.2,150.0 274.1,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="352.0,61.3 400.0,56.0 395.0,150.0 348.2,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><rect x="20" y="20" width="26" height="18" fill="#4e5a61" fill-opacity="0.55"/><rect x="150" y="18" width="30" height="20" fill="#4e5a61" fill-opacity="0.55"/><rect x="280" y="14" width="24" height="22" fill="#4e5a61" fill-opacity="0.55"/><rect x="70" y="112" width="28" height="18" fill="#4e5a61" fill-opacity="0.55"/><rect x="236" y="108" width="30" height="22" fill="#4e5a61" fill-opacity="0.55"/><rect x="372" y="100" width="20" height="18" fill="#4e5a61" fill-opacity="0.55"/></g>
+<text x="28" y="128" class="t-code" style="fill:#b5473a">R1</text>
+<text x="92" y="48" class="t-code" style="fill:#3f7a9c">B2</text>
+<text x="356" y="36" class="t-code" style="fill:#3f7a9c">B1</text>
+<g transform="translate(224,86) rotate(-6) scale(1.06) translate(-200,-75)" stroke="#1f5f6e" stroke-width="1.6" stroke-opacity="0.9" stroke-dasharray="6 3"><polygon points="-6.0,0.0 57.9,0.0 62.0,77.2 0.0,84.0" fill="none"/><polygon points="57.9,0.0 125.8,0.0 128.0,69.9 62.0,77.2" fill="none"/><polygon points="125.8,0.0 185.6,0.0 186.0,63.5 128.0,69.9" fill="none"/><polygon points="185.6,0.0 259.7,0.0 258.0,55.6 186.0,63.5" fill="none"/><polygon points="259.7,0.0 336.0,0.0 332.0,47.5 258.0,55.6" fill="none"/><polygon points="336.0,0.0 406.0,0.0 400.0,40.0 332.0,47.5" fill="none"/><polygon points="0.0,100.0 48.0,94.7 51.8,150.0 5.0,150.0" fill="none"/><polygon points="48.0,94.7 118.0,87.0 120.0,150.0 51.8,150.0" fill="none"/><polygon points="118.0,87.0 198.0,78.2 198.1,150.0 120.0,150.0" fill="none"/><polygon points="198.0,78.2 276.0,69.6 274.1,150.0 198.1,150.0" fill="none"/><polygon points="276.0,69.6 352.0,61.3 348.2,150.0 274.1,150.0" fill="none"/><polygon points="352.0,61.3 400.0,56.0 395.0,150.0 348.2,150.0" fill="none"/><polygon points="0.0,84.0 400.0,40.0 400.0,56.0 0.0,100.0" fill="none"/></g>
+<path d="M262,134 l-24,-12" stroke="#1f5f6e" stroke-width="2.2" marker-end="url(#fl)" fill="none"/>
+<path d="M338,96 a28,28 0 0 1 28,28" stroke="#1f5f6e" stroke-width="2.2" fill="none" marker-end="url(#fl)"/>
+</g>
+</g>
+<text x="780" y="420" class="t-soft" text-anchor="middle">3–4 · la référence glisse, tourne, change d'échelle</text>
+<g transform="translate(580,444)">
+<clipPath id="clip-calee"><rect x="0" y="0" width="400" height="150"/></clipPath>
+<rect x="0" y="0" width="400" height="150" fill="#f6f4ec" stroke="#c3c9c0"/>
+<g clip-path="url(#clip-calee)">
+<polygon points="0.0,70.0 0.0,40.0 60.0,30.0 130.0,52.0 175.0,95.0 160.0,150.0 110.0,150.0 120.0,110.0 90.0,75.0 40.0,60.0" fill="#3f7a9c" fill-opacity="0.28"/>
+<polygon points="300.0,0.0 400.0,0.0 400.0,60.0 340.0,50.0" fill="#3f7a9c" fill-opacity="0.28"/>
+<polygon points="0.0,150.0 0.0,70.0 40.0,60.0 90.0,75.0 120.0,110.0 110.0,150.0" fill="#b5473a" fill-opacity="0.22"/>
+<polygon points="0.0,150.0 0.0,70.0 40.0,60.0 90.0,75.0 120.0,110.0 110.0,150.0" fill="url(#hach)" fill-opacity="0.55"/>
+<g stroke-opacity="0.85"><polygon points="0.0,84.0 400.0,40.0 400.0,56.0 0.0,100.0" fill="#fff" fill-opacity="0.6" stroke="#1c2429" stroke-width="1"/><polygon points="-6.0,0.0 57.9,0.0 62.0,77.2 0.0,84.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="57.9,0.0 125.8,0.0 128.0,69.9 62.0,77.2" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="125.8,0.0 185.6,0.0 186.0,63.5 128.0,69.9" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="185.6,0.0 259.7,0.0 258.0,55.6 186.0,63.5" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="259.7,0.0 336.0,0.0 332.0,47.5 258.0,55.6" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="336.0,0.0 406.0,0.0 400.0,40.0 332.0,47.5" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="0.0,100.0 48.0,94.7 51.8,150.0 5.0,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="48.0,94.7 118.0,87.0 120.0,150.0 51.8,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="118.0,87.0 198.0,78.2 198.1,150.0 120.0,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="198.0,78.2 276.0,69.6 274.1,150.0 198.1,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="276.0,69.6 352.0,61.3 348.2,150.0 274.1,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><polygon points="352.0,61.3 400.0,56.0 395.0,150.0 348.2,150.0" fill="none" stroke="#1c2429" stroke-width="0.9"/><rect x="20" y="20" width="26" height="18" fill="#4e5a61" fill-opacity="0.55"/><rect x="150" y="18" width="30" height="20" fill="#4e5a61" fill-opacity="0.55"/><rect x="280" y="14" width="24" height="22" fill="#4e5a61" fill-opacity="0.55"/><rect x="70" y="112" width="28" height="18" fill="#4e5a61" fill-opacity="0.55"/><rect x="236" y="108" width="30" height="22" fill="#4e5a61" fill-opacity="0.55"/><rect x="372" y="100" width="20" height="18" fill="#4e5a61" fill-opacity="0.55"/></g>
+<text x="28" y="128" class="t-code" style="fill:#b5473a">R1</text>
+<text x="92" y="48" class="t-code" style="fill:#3f7a9c">B2</text>
+<text x="356" y="36" class="t-code" style="fill:#3f7a9c">B1</text>
+<g stroke="#1f5f6e" stroke-width="1.8" stroke-opacity="0.95"><polygon points="-6.0,0.0 57.9,0.0 62.0,77.2 0.0,84.0" fill="none"/><polygon points="57.9,0.0 125.8,0.0 128.0,69.9 62.0,77.2" fill="none"/><polygon points="125.8,0.0 185.6,0.0 186.0,63.5 128.0,69.9" fill="none"/><polygon points="185.6,0.0 259.7,0.0 258.0,55.6 186.0,63.5" fill="none"/><polygon points="259.7,0.0 336.0,0.0 332.0,47.5 258.0,55.6" fill="none"/><polygon points="336.0,0.0 406.0,0.0 400.0,40.0 332.0,47.5" fill="none"/><polygon points="0.0,100.0 48.0,94.7 51.8,150.0 5.0,150.0" fill="none"/><polygon points="48.0,94.7 118.0,87.0 120.0,150.0 51.8,150.0" fill="none"/><polygon points="118.0,87.0 198.0,78.2 198.1,150.0 120.0,150.0" fill="none"/><polygon points="198.0,78.2 276.0,69.6 274.1,150.0 198.1,150.0" fill="none"/><polygon points="276.0,69.6 352.0,61.3 348.2,150.0 274.1,150.0" fill="none"/><polygon points="352.0,61.3 400.0,56.0 395.0,150.0 348.2,150.0" fill="none"/><polygon points="0.0,84.0 400.0,40.0 400.0,56.0 0.0,100.0" fill="none"/></g>
+<circle cx="128.0" cy="69.9" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<circle cx="62.0" cy="77.2" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<circle cx="258.0" cy="55.6" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<circle cx="186.0" cy="63.5" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<circle cx="400.0" cy="40.0" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<circle cx="332.0" cy="47.5" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<circle cx="120.0" cy="150.0" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<circle cx="51.8" cy="150.0" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<circle cx="274.1" cy="150.0" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<circle cx="198.1" cy="150.0" r="4.5" fill="#fff" stroke="#1f5f6e" stroke-width="2"/>
+<polygon points="198.0,78.2 276.0,69.6 274.1,150.0 198.1,150.0" fill="none" stroke="#b5473a" stroke-width="2.2" stroke-dasharray="6 4"/>
+<rect x="208" y="118" width="56" height="20" rx="2" fill="#fff" fill-opacity="0.92" stroke="#b5473a" stroke-width="1"/>
+<text x="236" y="133" class="t-code" text-anchor="middle" style="fill:#b5473a">le site</text>
+</g>
+</g>
+<text x="780" y="616" class="t-soft" text-anchor="middle">5–7 · tracés confondus, points de contrôle, écart mesuré</text>
+<line x1="580" y1="641" x2="612" y2="641" stroke="#1c2429" stroke-width="1.2"/>
+<text x="620" y="646" class="t-soft">tracés de la carte</text>
+<line x1="752" y1="641" x2="784" y2="641" stroke="#1f5f6e" stroke-width="2"/>
+<text x="792" y="646" class="t-soft">référence (cadastre, IGN)</text>
+</svg>
+        <figcaption>Une carte PPRN est dessinée sur le cadastre ou sur un fond IGN&nbsp;: la chaîne retrouve ces tracés dans l'image, en déduit la transformation, mesure l'écart qui reste et ne publie que ce qui tient. Le calage manuel n'existe que dans Diachrone, en secours ponctuel.</figcaption>
+      </figure>
+      <h3 class="sous-titre">Transposable à d'autres régions</h3>
+      <figure class="explic">
+<svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sch-regions" class="sch">
+<title id="sch-regions">La même chaîne de calage s'applique à n'importe quel département</title>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1f5f6e"/></marker><marker id="fli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4e5a61"/></marker><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#b5473a" stroke-width="1.6"/></pattern></defs>
+<text x="0" y="30" class="t-head">Ce qu'il faut</text>
+<text x="480" y="30" class="t-head" text-anchor="middle">Ce que ça donne</text>
+<text x="650" y="30" class="t-head">Où</text>
+<rect x="0" y="72" width="300" height="62" rx="3" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="16" y="97" class="t-bold">Cadastre national (DGFiP)</text>
+<text x="16" y="118" class="t-soft">mêmes limites de parcelles partout</text>
+<path d="M300,103 C330,103 330,192 356,192" fill="none" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="0" y="156" width="300" height="62" rx="3" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="16" y="181" class="t-bold">Fonds IGN nationaux</text>
+<text x="16" y="202" class="t-soft">orthophotos, bâti et routes</text>
+<path d="M300,187 C330,187 330,192 356,192" fill="none" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="0" y="240" width="300" height="62" rx="3" fill="#e2e6df" stroke="#c3c9c0"/>
+<text x="16" y="265" class="t-bold">Documents des communes</text>
+<text x="16" y="286" class="t-soft">PPRN et aléas, par préfecture</text>
+<path d="M300,271 C330,271 330,192 356,192" fill="none" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="360" y="132" width="240" height="120" rx="4" fill="#1f5f6e"/>
+<text x="480" y="174" class="t-title" text-anchor="middle" style="fill:#fff">Même chaîne</text>
+<text x="480" y="202" class="t-title" text-anchor="middle" style="fill:#fff">de calage</text>
+<text x="480" y="232" class="t-soft" text-anchor="middle" style="fill:#fff" fill-opacity="0.9">corrélation, affinage, contrôle</text>
+<rect x="650" y="46" width="350" height="62" rx="3" fill="#e9e5d6" stroke="#1f5f6e"/>
+<text x="666" y="71" class="t-bold">Haute-Savoie (74)</text>
+<text x="666" y="92" class="t-soft">pilote : trois cartes sur quatre calées seules</text>
+<path d="M600,192 C625,192 625,77 646,77" fill="none" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="650" y="122" width="350" height="62" rx="3" fill="#e9e5d6" stroke="#1f5f6e"/>
+<text x="666" y="147" class="t-bold">Savoie (73)</text>
+<text x="666" y="168" class="t-soft">aléas, PIZ et PPRN, en cours</text>
+<path d="M600,192 C625,192 625,153 646,153" fill="none" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="650" y="198" width="350" height="62" rx="3" fill="#e9e5d6" stroke="#1f5f6e"/>
+<text x="666" y="223" class="t-bold">Pays de Gex (01)</text>
+<text x="666" y="244" class="t-soft">PPRN et cartes d'aléas, en cours</text>
+<path d="M600,192 C625,192 625,229 646,229" fill="none" stroke="#1f5f6e" stroke-width="1.6" marker-end="url(#fl)"/>
+<rect x="650" y="274" width="350" height="62" rx="3" fill="#e2e6df" stroke="#4e5a61" stroke-dasharray="5 4"/>
+<text x="666" y="299" class="t-bold">Tout autre département</text>
+<text x="666" y="320" class="t-soft">mêmes données, même chaîne</text>
+<path d="M600,192 C625,192 625,305 646,305" fill="none" stroke="#4e5a61" stroke-width="1.6" marker-end="url(#fli)"/>
+</svg>
+        <figcaption>Rien dans la chaîne n'est propre à la Haute-Savoie&nbsp;: le cadastre et les fonds IGN sont nationaux, et chaque préfecture publie les documents de ses communes. Étendre l'API à un département revient à lui donner la liste des communes et l'adresse de leurs fiches.</figcaption>
+      </figure>
+      <!-- /schemas:api -->
+    </div>
+  </div>
+</article>
+
+<article class="project" id="modele-3d-geneve">
+  <div class="wrap">
+    <div>
+      <h2>Modèle 3D du sous-sol, Genève</h2>
+      <p class="status">Ébauche — outil d'avant-projet</p>
+      <dl class="spec">
+        <dt>Forme</dt>
+        <dd>Un seul fichier HTML</dd>
+        <dt>Données</dt>
+        <dd>Sondages, parcelles et orthophotos du SITG, terrain swisstopo, coordonnées MN95</dd>
+        <dt>Sortie</dt>
+        <dd>Plan, coupe A–B, bloc 3D, tableau du sondage virtuel</dd>
+      </dl>
+    </div>
+    <div>
+      <p class="lead">Le sous-sol d'un secteur genevois en plan, en coupe et en bloc 3D, à partir des sondages publics.</p>
+      <p><strong>C'est une ébauche</strong>, pour montrer que la démarche de Diachrone se transpose au canton de Genève, où les sondages sont en accès libre. On donne une adresse ou des coordonnées et un rayon&nbsp;: l'outil <strong>charge les sondages du SITG autour du point, en déduit l'ordre des formations</strong> d'après les superpositions observées, repère les lentilles, et restitue le tout avec ses contrôles de fiabilité.</p>
+      <ul>
+        <li><strong>Sondage virtuel</strong>&nbsp;: un clic sur le plan donne la coupe attendue en ce point (toit, base, épaisseur et cote de chaque formation), avec l'écart de validation.</li>
+        <li><strong>Coupe A–B</strong> tracée en deux clics, les sondages proches projetés à leur cote, la limite des reconnaissances en tireté.</li>
+        <li><strong>Bloc 3D</strong> orientable, formations affichables une à une, parcelles et image aérienne reportées sur le terrain.</li>
+        <li><strong>Lentilles</strong>&nbsp;: une unité rencontrée hors de l'ordre général reste locale et n'est jamais reliée d'un sondage à l'autre.</li>
+      </ul>
+      <p>Le modèle passe exactement par les contacts observés&nbsp;; entre les sondages, le toit de chaque formation est interpolé, et <strong>la validation croisée chiffre l'erreur à attendre</strong> (ici ±1,4 m en moyenne sur 38 sondages). L'outil ne propose aucune valeur de γ, c' ou φ'&nbsp;: il situe les formations, il ne remplace pas une reconnaissance au droit du projet.</p>
+      <div class="galerie">
+        <figure class="capture large">
+          <a href="img/geneve-plan.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/geneve-plan.jpg" width="1020" height="585" alt="Plan des sondages du secteur avec la coupe A–B et le tableau du sondage virtuel" loading="lazy"></a>
+          <figcaption>Le plan&nbsp;: 38 sondages publics près du Bachet, à Lancy, colorés selon la formation atteinte au fond, la coupe A–B, et à droite le sondage virtuel au point cliqué.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/geneve-coupe.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/geneve-coupe.jpg" width="1020" height="640" alt="Coupe géologique A–B : terrains de couverture, retrait würmien, moraine würmienne et alluvion ancienne, sondages projetés" loading="lazy"></a>
+          <figcaption>La coupe A–B, exagération verticale ×3&nbsp;: couverture, retrait würmien, moraine würmienne, alluvion ancienne. En tireté, la limite des reconnaissances, sous laquelle les couches sont extrapolées.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/geneve-bloc.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/geneve-bloc.jpg" width="1020" height="687" alt="Bloc 3D du sous-sol avec les sondages, les formations empilées et le tracé de la coupe" loading="lazy"></a>
+          <figcaption>Le bloc 3D du même secteur, avec les sondages et le tracé de la coupe.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="project" id="carnet-sondages">
+  <div class="wrap">
+    <div>
+      <h2>Carnet de sondages</h2>
+      <p class="status">En développement</p>
+      <dl class="spec">
+        <dt>Forme</dt>
+        <dd>Application web installable sur le téléphone, utilisable sans réseau</dd>
+        <dt>Données</dt>
+        <dd>Enregistrées sur le téléphone&nbsp;; fonds de carte IGN</dd>
+        <dt>Sortie</dt>
+        <dd>Coupes en PDF, CSV pour Excel, GeoJSON pour QGIS</dd>
+      </dl>
+    </div>
+    <div>
+      <p class="lead">Saisir les sondages sur le terrain, au lieu de les recopier le soir.</p>
+      <p>Cinq types de sondage&nbsp;: <strong>fouille à la pelle mécanique, destructif avec essais pressiométriques, reconnaissance de fondation, carotté, tarière</strong>. À l'ouverture d'une fiche, la <strong>position GPS est prise automatiquement</strong> (ou placée à la main sur la carte) et convertie en Lambert&nbsp;93. Tout est enregistré sur le téléphone, donc <strong>l'application fonctionne sans réseau</strong>.</p>
+      <ul>
+        <li><strong>Couches</strong>&nbsp;: profondeurs, famille de sol, puis description composée en quelques appuis (nature, couleur, état). <strong>La coupe se dessine au fur et à mesure</strong>, avec ses figurés et le niveau d'eau.</li>
+        <li><strong>Selon le type</strong>&nbsp;: essais pressiométriques (E<sub>M</sub>, p<sub>f</sub>*, p<sub>l</sub>*), récupération et RQD pour les carottés, engin et tenue des parois pour les fouilles.</li>
+        <li><strong>Reconnaissance de fondation</strong>&nbsp;: semelle, débords, drain, étanchéité, repères (seuil, appui de fenêtre)… l'application en tire un <strong>schéma coté à l'échelle</strong>, où les valeurs non relevées restent en pointillés.</li>
+        <li><strong>Photos</strong> rattachées au sondage ou à une couche, et <strong>carte</strong> d'implantation sur le plan ou les photos aériennes IGN.</li>
+        <li><strong>Au retour</strong>&nbsp;: coupes en PDF, couches et essais en CSV, implantation en GeoJSON, sauvegarde complète&nbsp;; un sondage se transmet aussi à un collègue par un simple lien.</li>
+      </ul>
+      <p>L'intérêt&nbsp;: <strong>une seule saisie, sur place</strong>. Les coupes sont déjà au propre en rentrant, et rien ne dépend d'une feuille de terrain à déchiffrer. <strong>Les coordonnées GPS relevées par le téléphone peuvent aussi être récupérées et placées dans <a href="#diachrone">Diachrone</a></strong>, pour reporter les sondages sur le terrain étudié.</p>
+      <div class="galerie">
+        <figure class="capture large">
+          <a href="img/carnet-ecrans.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/carnet-ecrans.jpg" width="1650" height="880" alt="Quatre écrans de l'application : liste des sondages, coupe, saisie d'une couche, essais pressiométriques" loading="lazy"></a>
+          <figcaption>Quatre écrans, sur des sondages fictifs&nbsp;: la liste d'un dossier, la coupe qui se dessine pendant la saisie, la saisie d'une couche, les essais pressiométriques.</figcaption>
+        </figure>
+        <figure class="capture">
+          <a href="img/carnet-fiche-rf.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/carnet-fiche-rf.jpg" width="870" height="1110" alt="Fiche PDF d'une reconnaissance de fondation : coupe cotée du mur, de la semelle filante, du drain et des couches de sol, et tableau des caractéristiques relevées" loading="lazy"></a>
+          <figcaption>La fiche PDF d'une reconnaissance de fondation&nbsp;: coupe à l'échelle du mur et de sa semelle, repères, drain, couches de sol, et le tableau des caractéristiques relevées.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="project" id="lotimont">
+  <div class="wrap">
+    <div>
+      <h2>Lotimont</h2>
+      <p class="status">En cours de développement</p>
+      <dl class="spec">
+        <dt>Forme</dt>
+        <dd>Un seul fichier HTML, sur fond cadastral</dd>
+        <dt>Données</dt>
+        <dd>Cadastre, PLU et servitudes (Géoportail de l'urbanisme), BD TOPO, RGE ALTI, réseaux en données ouvertes</dd>
+        <dt>Sortie</dt>
+        <dd>Plan de composition, plan des réseaux, vue 3D, plans des niveaux, planche A3, DXF, SVG, GeoJSON</dd>
+      </dl>
+    </div>
+    <div>
+      <p class="lead">Repérer le foncier constructible d'une commune, puis esquisser ce qu'on peut y bâtir&nbsp;: plan masse, réseaux et vue 3D.</p>
+      <p>L'outil travaille en deux temps. Il commence par <strong>détecter les dents creuses et les terrains divisibles</strong> d'une commune, en croisant le cadastre, le zonage du PLU, le bâti existant, les servitudes, les prescriptions et la pente. Sur les parcelles retenues, il <strong>propose ensuite plusieurs solutions d'implantation</strong>, avec les règles de la zone lues dans le règlement (reculs, emprise au sol, hauteur, stationnement, espaces verts). Il a aussi permis d'<strong>entraîner la détection de plan masse de <a href="#diachrone">Diachrone</a></strong>.</p>
+      <ul>
+        <li><strong>Plan de composition</strong>&nbsp;: maisons, logements collectifs ou bâtiment d'activité&nbsp;; jusqu'à six solutions comparées (impasse, boucle, peigne, accès privé…), avec voirie, aire de retournement, stationnement, espaces verts, cotes et contrôle de conformité au PLU.</li>
+        <li><strong>Réseaux suivant la pente</strong>&nbsp;: eaux usées et eaux pluviales tracées de l'amont vers l'aval (fils d'eau, regards, profils en long, rétention et débit de fuite, relevage si contre-pente), eau potable et défense incendie, électricité, éclairage, télécom&nbsp;; <strong>métré et estimation</strong> des tranchées et canalisations.</li>
+        <li><strong>Vue 3D</strong>&nbsp;: bâtiments sur le terrain, ombres portées selon l'heure, niveaux qui se retirent un à un pour voir l'intérieur.</li>
+        <li><strong>Plans des niveaux</strong>&nbsp;: exemple d'aménagement de chaque maison, des logements collectifs et des sous-sols de stationnement, pièces cotées en surface.</li>
+      </ul>
+      <h3>Un exemple&nbsp;: un ensemble de logements collectifs</h3>
+      <section class="etape">
+        <h4><span class="num">1</span>Le plan masse, en plusieurs solutions</h4>
+        <p>Sur la sélection de parcelles, l'outil propose plusieurs compositions qui respectent les règles de la zone, et les compare. Ici, deux d'entre elles sur le même terrain&nbsp;: <strong>sept bâtiments en U, en T et à redents avec une rétention enterrée</strong>, ou <strong>huit bâtiments plus compacts autour d'un bassin d'eaux pluviales</strong>. Chaque plan donne le gabarit et le nombre de logements par bâtiment, la voie interne, le stationnement en surface et en sous-sol, les places adaptées et les espaces verts.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/lotimont-plan-a.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/lotimont-plan-a.jpg" width="1420" height="868" alt="Plan masse : sept bâtiments de logements R+3 et R+2 avec attique, voie interne, stationnement et rétention enterrée" loading="lazy"></a>
+          <figcaption>Première solution&nbsp;: sept bâtiments (268 logements), sous-sol de 283 places, rétention enterrée de 487 m³ près de l'accès.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/lotimont-plan-b.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/lotimont-plan-b.jpg" width="1600" height="913" alt="Plan masse : huit bâtiments de logements autour d'une voie interne et d'un bassin d'eaux pluviales" loading="lazy"></a>
+          <figcaption>Seconde solution&nbsp;: huit bâtiments (251 logements), sous-sol de 253 places, bassin d'eaux pluviales à ciel ouvert de 477 m³.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">2</span>Les réseaux</h4>
+        <p>Les réseaux sont conçus le long des voies du projet, <strong>en suivant la pente du terrain</strong> (courbes de niveau RGE ALTI). Eaux usées gravitaires avec regards et, quand il n'y a pas d'exutoire gravitaire, <strong>poste de relevage</strong>&nbsp;; eaux pluviales vers l'ouvrage de rétention dimensionné pour la pluie de projet et le débit de fuite&nbsp;; eau potable et poteau incendie&nbsp;; basse tension et poste de transformation&nbsp;; éclairage public et télécom. La légende donne les linéaires, diamètres et quantités, repris dans les <strong>profils en long</strong> et le <strong>métré estimatif</strong>.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/lotimont-reseaux.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/lotimont-reseaux.jpg" width="1600" height="785" alt="Plan des réseaux projetés avec légende : eaux usées, poste de relevage, eaux pluviales, rétention, eau potable, basse tension, éclairage, télécom" loading="lazy"></a>
+          <figcaption>Plan des réseaux de la première solution&nbsp;: 262 m de collecteur d'eaux usées et 12 regards, poste de relevage, 305 m d'eaux pluviales vers la rétention de 487 m³ (pluie de 20 ans), eau potable, poste HTA/BT, 12 candélabres, télécom.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">3</span>La vue 3D</h4>
+        <p>Chaque solution se visite en 3D, posée sur le terrain avec le bâti voisin&nbsp;: façades, balcons, attiques, toitures végétalisées et panneaux solaires, stationnement, plantations. Les ombres suivent l'heure choisie. C'est la vue qui permet de <strong>juger d'un coup d'œil la densité et l'insertion dans le quartier</strong>.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/lotimont-3d-a.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/lotimont-3d-a.jpg" width="1600" height="827" alt="Vue 3D de la première solution : sept bâtiments de logements, toitures végétalisées, stationnement et arbres" loading="lazy"></a>
+          <figcaption>La première solution en 3D.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/lotimont-3d-b.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/lotimont-3d-b.jpg" width="1570" height="795" alt="Vue 3D de la seconde solution : huit bâtiments autour de la voie interne et du bassin" loading="lazy"></a>
+          <figcaption>La seconde solution, avec son bassin en bord de route.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">4</span>L'intérieur, niveau par niveau</h4>
+        <p>Un curseur retire la toiture, puis les étages un à un&nbsp;: on voit <strong>le découpage en logements et les pièces</strong>, jusqu'au <strong>sous-sol de stationnement</strong>, dessiné avec ses allées, sa rampe, ses noyaux d'escalier et ses places adaptées. La capacité annoncée est celle du plan dessiné, c'est-à-dire les places qu'une voiture atteint réellement depuis la rampe.</p>
+        <div class="galerie">
+        <figure class="capture">
+          <a href="img/lotimont-niveaux-1.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/lotimont-niveaux-1.jpg" width="1298" height="760" alt="Vue 3D avec les toitures retirées : cloisons et logements du dernier étage visibles" loading="lazy"></a>
+          <figcaption>Toitures retirées&nbsp;: les logements du dernier niveau.</figcaption>
+        </figure>
+        <figure class="capture">
+          <a href="img/lotimont-niveaux-2.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/lotimont-niveaux-2.jpg" width="1527" height="812" alt="Vue 3D avec plusieurs étages retirés : intérieur des niveaux bas" loading="lazy"></a>
+          <figcaption>Étages retirés un à un.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <a href="img/lotimont-sous-sol.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/lotimont-sous-sol.jpg" width="1134" height="747" alt="Vue 3D du sous-sol : allées, places de stationnement, rampe et noyaux" loading="lazy"></a>
+          <figcaption>Le sous-sol commun&nbsp;: allées, places, rampe et noyaux, emprise des bâtiments en orange.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <p style="margin-top:2rem">C'est un outil de <strong>pré-faisabilité</strong>, <strong>à titre indicatif</strong>&nbsp;: il peut aider un promoteur, par exemple, à se projeter sur un terrain en quelques secondes, avec un ordre de grandeur et un support de discussion. Le règlement approuvé, le certificat d'urbanisme, le géomètre-expert et la DT-DICT restent la référence.</p>
+    </div>
+  </div>
+</article>
+
+<article class="project" id="simulateur-coulees">
+  <div class="wrap">
+    <div>
+      <h2>Simulateur de coulées et de chutes de blocs</h2>
+      <p class="status">En développement — non calé sur un événement réel</p>
+      <dl class="spec">
+        <dt>Forme</dt>
+        <dd>Application Windows locale (Python), interface sur carte</dd>
+        <dt>Données</dt>
+        <dd>LiDAR HD et BD TOPO (IGN), carte géologique au 1/50 000 (BRGM), mouvements recensés (Géorisques)</dd>
+        <dt>Calcul</dt>
+        <dd>Saint-Venant 2D et frottement de Voellmy, stabilité de Bishop en 3D, rebond des blocs selon le modèle PIERRE</dd>
+        <dt>Sortie</dt>
+        <dd>Cartes, profils et coupes, vue 3D animée, étude trajectographique, comparaison d'ouvrages</dd>
+      </dl>
+    </div>
+    <div>
+      <p class="lead">Simuler une lave torrentielle, un glissement ou une chute de blocs sur le relief LiDAR, pour comparer des scénarios.</p>
+      <p>On dessine une zone sur la carte&nbsp;: l'application <strong>charge le relief, la géologie, les bâtiments et les routes</strong>, puis calcule la propagation. L'intérêt n'est pas d'obtenir un résultat unique, mais de <strong>voir ce qui change quand on modifie une hypothèse</strong>&nbsp;: volume, frottement, départ, ouvrage de protection.</p>
+      <ul>
+        <li><strong>Laves torrentielles</strong>&nbsp;: hauteurs, vitesses et dépôts, avec une érosion qui dépend du terrain de la carte géologique.</li>
+        <li><strong>Glissements</strong>&nbsp;: stabilité du versant en couche mince ou en arc de cercle, puis propagation de la masse.</li>
+        <li><strong>Chutes de blocs</strong>&nbsp;: au moins 20 000 trajectoires, avec vitesse, énergie et hauteur de passage en tout point du profil.</li>
+        <li><strong>Ouvrages</strong>&nbsp;: plages de dépôt, digues, filets et merlons prédimensionnés, puis comparés face au même scénario.</li>
+        <li><strong>Carte de type PPRN</strong>, expérimentale&nbsp;: les aléas calculés réunis en un zonage, à comparer au plan officiel.</li>
+      </ul>
+      <section class="etape">
+        <h4><span class="num">1</span>La coulée sur le relief</h4>
+        <p>Le moteur suit l'épaisseur et la vitesse de la coulée, maille par maille, jusqu'à son arrêt. Deux paramètres commandent le résultat&nbsp;: <strong>μ décide surtout de l'arrêt, ξ surtout de la vitesse</strong>. Sur ce torrent inventé, passer μ de 0,13 à 0,09 suffit pour que la coulée traverse tout le cône au lieu de s'arrêter à son sommet.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/coulees-3d.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/coulees-3d.jpg" width="1500" height="850" alt="Vue 3D d'un torrent fictif : la coulée descend la gorge et se dépose en tête du cône" loading="lazy"></a>
+          <figcaption>Torrent fictif, 9&nbsp;900&nbsp;m³, μ&nbsp;=&nbsp;0,13&nbsp;: épaisseur maximale atteinte. Le dépôt se forme là où la gorge s'ouvre.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <video src="video/coulees-torrent.mp4" poster="img/coulees-torrent.jpg" width="960" height="540" controls muted loop playsinline preload="none" aria-label="Vidéo : une lave torrentielle descend un ravin de montagne"></video>
+          <figcaption>Vidéo&nbsp;: 15&nbsp;000&nbsp;m³ dans un ravin de montagne, μ&nbsp;=&nbsp;0,13, accéléré 30 fois environ. L'épaisseur est dessinée trois fois plus grande pour rester lisible.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">2</span>Les coupes, avec la géologie</h4>
+        <p>Chaque calcul donne un <strong>profil en long et des coupes en travers</strong>, avec le terrain traversé en bandeau. C'est la lecture la plus utile pour un géotechnicien&nbsp;: elle montre si la coulée reste dans son lit et où elle se dépose.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/coulees-coupes.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/coulees-coupes.jpg" width="1600" height="1045" alt="Profil en long d'un ravin avec hauteur et vitesse de la coulée, et trois coupes en travers" loading="lazy"></a>
+          <figcaption>Scénario d'essai de 5&nbsp;000&nbsp;m³ dans un ravin de montagne&nbsp;: profil, hauteur maximale, vitesse, et trois des coupes en travers. Départ et volume supposés.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">3</span>Les chutes de blocs</h4>
+        <p>Les blocs sont lâchés depuis les parois et suivis un par un&nbsp;: vols, rebonds, arrêt. Un trait déplacé sur le profil donne <strong>la vitesse, l'énergie et la hauteur de passage</strong> à cet endroit, les données nécessaires pour prédimensionner un filet ou un merlon.</p>
+        <div class="galerie">
+        <figure class="capture">
+          <a href="img/coulees-blocs.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/coulees-blocs.jpg" width="590" height="618" alt="Profil d'un versant avec une falaise : trajectoires de blocs et rebonds, arbres du LiDAR" loading="lazy"></a>
+          <figcaption>Blocs de 1&nbsp;m³&nbsp;: trajectoires sur un versant coupé par une falaise, sans exagération verticale. Départ supposé&nbsp;; arbres pris en compte dans cet essai.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <video src="video/coulees-bloc.mp4" poster="img/coulees-bloc.jpg" width="960" height="540" controls muted loop playsinline preload="none" aria-label="Vidéo : la caméra suit un bloc qui rebondit sur un versant boisé"></video>
+          <figcaption>Vidéo&nbsp;: un bloc de 5&nbsp;m³ (14&nbsp;t) suivi pendant 45 secondes de descente, accéléré 6 fois. La couleur de la trajectoire donne son énergie.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <video src="video/coulees-coupe2d.mp4" poster="img/coulees-coupe2d.jpg" width="800" height="660" controls muted loop playsinline preload="none" aria-label="Vidéo : la coupe 2D des trajectoires, avec une loupe qui suit un bloc"></video>
+          <figcaption>Vidéo&nbsp;: la même chute en coupe 2D, accélérée 5 à 6 fois. La loupe suit un bloc&nbsp;; le repère rouge mesure les passages au pied de la falaise.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">4</span>Le glissement de terrain</h4>
+        <p>La niche d'arrachement est <strong>proposée d'après la stabilité du versant, ou dessinée sur la carte</strong> avec sa profondeur. La masse part ensuite et s'étale&nbsp;; son frottement est réglé pour atteindre la distance donnée par une relation empirique publiée (Corominas, 1996).</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <video src="video/coulees-glissement.mp4" poster="img/coulees-glissement.jpg" width="960" height="540" controls muted loop playsinline preload="none" aria-label="Vidéo : un glissement rocheux part de sa niche et s'étale au pied du versant"></video>
+          <figcaption>Vidéo&nbsp;: scénario extrême de 500&nbsp;000&nbsp;m³ en versant rocheux, niche dessinée à la main, accéléré 10 fois. Relief seul, sans bâtiments.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">5</span>Une carte de type PPRN</h4>
+        <p>L'application réunit sur une même zone <strong>torrents, chutes de blocs, glissements, rivières et avalanches recensées</strong>, puis en tire des zones rouges et bleues. C'est la partie la plus expérimentale&nbsp;: sur trois communes testées, la sévérité concorde avec le plan officiel sur <strong>48 à 69&nbsp;%</strong>, et les chutes de blocs sont classées trop sévèrement. Seul le PPRN approuvé fait foi.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/coulees-pprn.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/coulees-pprn.jpg" width="1500" height="800" alt="Vue 3D d'une vallée colorée en zones rouges et bleues par le calcul" loading="lazy"></a>
+          <figcaption>Zonage simulé d'une vallée alpine, drapé sur le relief&nbsp;: rouge, bleu foncé, bleu, et zones sans aléa calculé en gris.</figcaption>
+        </figure>
+        <figure class="capture large">
+          <video src="video/coulees-carte2d.mp4" poster="img/coulees-carte2d.jpg" width="1000" height="640" controls muted loop playsinline preload="none" aria-label="Vidéo : carte 2D des aléas, couche par couche, puis zonage"></video>
+          <figcaption>Vidéo&nbsp;: la carte 2D se construit par couches, chutes de blocs, glissements, torrents, puis le zonage rouge et bleu.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="etape">
+        <h4><span class="num">6</span>Ce qui est vérifié, et ce qui ne l'est pas</h4>
+        <p>Le moteur des coulées <strong>retrouve des solutions exactes connues</strong>&nbsp;: vitesse d'équilibre à 0,03&nbsp;% près, rupture de barrage à 0,3&nbsp;% près. Un second programme, écrit avec une autre méthode, donne des zones atteintes proches. Les chutes de blocs ont été comparées à trois chutes réelles&nbsp;: les hauteurs de passage y sont encore surestimées d'environ un tiers.</p>
+        <div class="galerie">
+        <figure class="capture large">
+          <a href="img/coulees-verification.jpg" target="_blank" rel="noopener" title="Voir en grand"><img src="img/coulees-verification.jpg" width="1500" height="501" alt="Deux graphiques : l'épaisseur calculée se superpose à la solution exacte sur des pentes de 20 et 60 %" loading="lazy"></a>
+          <figcaption>Rupture d'un barrage de 2&nbsp;m sur une pente avec frottement&nbsp;: le calcul face à la solution exacte.</figcaption>
+        </figure>
+        </div>
+      </section>
+      <p style="margin-top:2rem"><strong>Des équations bien résolues ne font pas une prévision.</strong> Les frottements et les volumes ne sont calés sur aucune coulée réelle&nbsp;: c'est la prochaine étape, à partir d'un événement documenté. D'ici là, l'outil sert à explorer des scénarios. Il n'a aucune valeur réglementaire et ne remplace ni une étude, ni une visite de terrain.</p>
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="legende-coupe" aria-hidden="true"></div>
+    <nav class="pied-liens" aria-label="Liens de fin de page">
+      <a href="#main">Haut de page</a>
+      <a href="index.html">Accueil</a>
+      <a href="projets.html">Outils</a>
+      <a href="cv.pdf">CV en PDF</a>
+      <a href="https://fr.linkedin.com/in/sebastien-detrille-9319b4247" rel="me">LinkedIn</a>
+    </nav>
+    <p>Site statique, sans cookies ni traceurs. Mis à jour en décembre 2026.</p>
+    <p>Les outils présentés sont des projets personnels.</p>
+  </div>
+</footer>
+<script src="js/fond.js"></script>
+<script src="js/outils.js"></script>
+<script src="js/images.js"></script>
+<script src="js/video.js" defer></script>
+<script src="js/site.js"></script>
+</body>
+</html>
