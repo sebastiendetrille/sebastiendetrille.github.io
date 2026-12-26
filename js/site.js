@@ -84,3 +84,42 @@
   window.addEventListener('load', demander);
   maj();
 })();
+
+/* Fiches des outils sur téléphone : chacune montre l'essentiel et se déplie d'un appui.
+   Un lien vers une fiche (vignette, menu, « Voir la fiche ») l'ouvre directement. */
+(function () {
+  'use strict';
+  var mq = window.matchMedia && window.matchMedia('(max-width: 760px)');
+  var fiches = Array.prototype.slice.call(document.querySelectorAll('.page-outils .project'));
+  if (!mq || !fiches.length) { return; }
+  function prevenir() { window.dispatchEvent(new Event('resize')); }
+  function regler(f, repli) {
+    f.classList.toggle('repliee', repli);
+    f.bouton.textContent = repli ? 'Lire la fiche complète' : 'Replier la fiche';
+    f.bouton.setAttribute('aria-expanded', repli ? 'false' : 'true');
+  }
+  fiches.forEach(function (f) {
+    var corps = f.querySelector('.wrap > div:last-child'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'lire-suite';
+    corps.id = corps.id || f.id + '-fiche'; b.setAttribute('aria-controls', corps.id);
+    f.appendChild(b); f.bouton = b;
+    regler(f, mq.matches);
+    b.addEventListener('click', function () {
+      var repli = !f.classList.contains('repliee');
+      regler(f, repli); prevenir();
+      if (repli) { f.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+    });
+  });
+  function ouvrir(cle) {
+    var c = cle && document.getElementById(cle), f = c && c.closest('.project');
+    if (mq.matches && f && f.classList.contains('repliee')) { regler(f, false); prevenir(); return f; }
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) { ouvrir(a.getAttribute('href').slice(1)); }
+  });
+  var f = ouvrir(location.hash.slice(1));
+  if (f) { window.addEventListener('load', function () { f.scrollIntoView({ block: 'start', behavior: 'instant' }); }); }
+  (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { fiches.forEach(function (x) { regler(x, mq.matches); }); prevenir(); });
+}());

@@ -65,7 +65,7 @@
       ['On recommence en descendant, passe après passe.',
         passe(172, 60, 0) + clou(200, 0.5) + R(362, 172, 9, 60, 'beton de', 0.9) + passe(232, 58, 1.3) + clou(260, 1.7) + R(362, 232, 9, 58, 'beton de', 2)],
       ["Les clous cousent la zone qui pourrait glisser au terrain stable. On vérifie chaque phase, pas seulement l'état final.",
-        P('M362 290C410 268 470 200 490 110', 'tr rupture', 0) + T(504, 134, 'Zone stable', 0.7) + T(384, 134, 'Zone active', 0.5)]
+        P('M362 290C410 268 470 200 490 110', 'tr rupture', 0) + T(504, 134, 'Zone stable', 0.7, 'zs') + T(384, 134, 'Zone active', 0.5, 'za')]
     ],
     [
       ['Les profilés métalliques sont mis en place avant de creuser.',

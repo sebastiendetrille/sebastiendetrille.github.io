@@ -201,7 +201,9 @@
 
   function construire() {
     var vh = window.innerHeight, W = window.innerWidth;
+    fond.style.display = 'none';   // sans le décor, sinon la page ne pourrait jamais raccourcir
     var H = document.documentElement.scrollHeight;
+    fond.style.display = '';
     ySurface = surface();
     fond.style.height = H + 'px';
     var limites = limitesDuLog(W);
